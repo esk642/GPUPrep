@@ -27,6 +27,18 @@ pytest보다 오래 걸리는 검사는 따로 돌립니다. 자세한 설명은
 GPU도 함께 보려면 `uv run` 뒤에 `--extra gpu`를 붙입니다. 코드를 올릴 때 저절로 도는 테스트
 (`.github/workflows/tests.yml`)는 CPU와 가짜 GPU(`PRETEND_GPU=1`)로만 돕니다.
 
+## 문서의 GIF
+
+`docs/images/run.gif`는 `docs/images/run.py`를 실행해 기록한 것입니다. 진행 화면을 고쳤으면 새로 만들어 주세요.
+지금 폴더의 코드로 실행하므로 고친 화면이 나옵니다.
+
+```
+uv run --extra gpu --group docs python docs/images/record.py docs/images/run.py --folder 폴더 --code
+```
+
+`폴더` 안에는 PCAP 파일이 든 `captures/`가 있어야 하고, 결과 `tcp.parquet`도 거기에 생깁니다. GPU가 없으면
+`--extra gpu`를 뺍니다. 다른 예제를 녹화하려면 `run.py` 대신 그 파일을 적습니다.
+
 ## 코드 읽는 순서
 
 `gpuprep/` 아래의 코드는 데이터가 지나가는 순서로 읽으면 됩니다.

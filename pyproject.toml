@@ -46,6 +46,8 @@ compare = [
     "dnaio>=1.2",
     "fastwarc>=0.15",
 ]
+# docs/images/record.py가 터미널에 나온 글자를 읽는 데 쓴다.
+docs = ["pyte>=0.8"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["gpuprep"]
