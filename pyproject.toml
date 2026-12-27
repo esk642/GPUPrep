@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gpuprep"
+version = "1.0.0"
+description = "A Python library for preprocessing large raw data on the GPU"
+authors = [{ name = "kor127" }]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+keywords = ["gpu", "preprocessing", "deep-learning", "cuda", "pcap", "lidar"]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "isal>=1.7",
+    "numba>=0.60",
+    "numpy>=1.26",
+    "pillow>=11",
+    "wcwidth>=0.2.13,<1",
+    "pyarrow>=17",
+    "soundfile>=0.13",
+]
+
+[project.urls]
+Homepage = "https://github.com/esk642/GPUPrep"
+Documentation = "https://github.com/esk642/GPUPrep/blob/main/docs/api.md"
+Issues = "https://github.com/esk642/GPUPrep/issues"
+
+[project.optional-dependencies]
+text = ["tokenizers>=0.20 ; python_version >= '3.11'"]
+lidar = ["lazrs>=0.6"]
+gpu = [
+    "cupy-cuda13x[ctk]>=13.6 ; python_full_version >= '3.12' and sys_platform == 'linux'",
+    "pylibcudf-cu13>=26.12 ; python_full_version >= '3.12' and sys_platform == 'linux'",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6", "lazrs>=0.6"]
+# tests/real_data.py가 답을 견줄 프로그램들.
+compare = [
+    "duckdb>=1.1",
+    "librosa>=0.11",
+    "laspy>=2.5",
+    "segyio>=1.9",
+    "dnaio>=1.2",
+    "fastwarc>=0.15",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["gpuprep"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# 가져다 쓰는 라이브러리에서 곧 없어질 함수를 쓰면 미리 알 수 있게 한다.
+filterwarnings = ["error::FutureWarning"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
