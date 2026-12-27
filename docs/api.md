@@ -209,6 +209,8 @@ Processes everything and saves it as `.parquet`, `.csv` or `.jsonl` (`.ndjson`).
 | `ram`, `vram` | Memory targets such as `"4GB"`. By default, up to half of the free RAM and the free VRAM. Rows that do not fit in RAM go to temporary files next to `path`. |
 | `resume` | If the work is interrupted, keep what is done in `<path>.partial` and continue when the same code runs again. |
 
+![The progress display of write()](images/run.gif)
+
 #### `Dataset.to_arrow(*, progress=True, device='auto', ram=None, vram=None)`
 
 Returns the result as a `pyarrow.Table` instead of a file. The result must fit in memory.

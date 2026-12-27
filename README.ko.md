@@ -20,11 +20,9 @@ from gpuprep import col
 
 진행 화면은 읽기, 처리, 저장이 동시에 진행되는 모습입니다. 오래 걸리는 일은 앞부분을 처리하면서 읽는 양과 작업자 수를 컴퓨터에 맞춥니다.
 
-```
-Read:     65%|█████████████       | 1.30G/2.00G [3s, 1s left, 433MB/s]
-Process:  62%|████████████        | 1.24G/2.00G [3s, 1s left, 413MB/s]
-Save:     58%|███████████         | 1.16G/2.00G [3s, 2s left, 387MB/s]
-```
+![패킷 캡처 40GB에서 TCP만 골라 저장하는 모습](https://raw.githubusercontent.com/esk642/GPUPrep/main/docs/images/run.gif)
+
+RTX 5060 Ti에서 실제 속도로 녹화했습니다. 패킷 캡처 40GB입니다(메모리에 캐시된 2GB 파일을 20번 읽음).
 
 ## 지원 확장자
 

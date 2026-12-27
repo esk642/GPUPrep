@@ -20,11 +20,9 @@ from gpuprep import col
 
 The progress display shows reading, processing and saving running at the same time. On long jobs, the read size and number of workers are tuned to your machine while the first part is processed.
 
-```
-Read:     65%|█████████████       | 1.30G/2.00G [3s, 1s left, 433MB/s]
-Process:  62%|████████████        | 1.24G/2.00G [3s, 1s left, 413MB/s]
-Save:     58%|███████████         | 1.16G/2.00G [3s, 2s left, 387MB/s]
-```
+![GPUPrep picking TCP packets out of 40 GB of captures](https://raw.githubusercontent.com/esk642/GPUPrep/main/docs/images/run.gif)
+
+Real-time recording on an RTX 5060 Ti: 40 GB of packet captures (a 2 GB file read 20 times, already cached in memory).
 
 ## Supported formats
 

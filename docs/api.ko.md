@@ -203,6 +203,8 @@ train, valid, test = data.split(0.8, 0.1)
 | `ram`, `vram` | `"4GB"`처럼 적는 메모리 목표입니다. 기본은 비어 있는 RAM의 절반과 비어 있는 VRAM까지입니다. RAM에 다 못 두는 행은 `path` 옆의 임시 파일에 둡니다. |
 | `resume` | 중간에 끊기면 한 데까지 `<path>.partial`에 남기고, 같은 코드를 다시 실행하면 이어서 합니다. |
 
+![write()의 진행 화면](images/run.gif)
+
 #### `Dataset.to_arrow(*, progress=True, device='auto', ram=None, vram=None)`
 
 파일 대신 `pyarrow.Table`로 돌려줍니다. 결과가 메모리에 다 들어가야 합니다.
